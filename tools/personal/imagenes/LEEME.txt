@@ -1,0 +1,7 @@
+Pon aquí tus imágenes (PNG, JPG o BMP) si quieres cambiar las del VPK. Todas son opcionales; se ajustan solas al tamaño.
+Put your own images here (PNG, JPG or BMP) to change the ones in the VPK. All optional; they are resized for you.
+
+  icono     128 x 128   icono de la pantalla de inicio / home screen icon
+  arranque  960 x 544   imagen al abrir el juego / launch image
+  fondo     840 x 500   fondo de la LiveArea / LiveArea background (el botón tapa el centro: x 280-560, y 136-303)
+  boton     280 x 158   imagen del botón «Iniciar» / Start button image

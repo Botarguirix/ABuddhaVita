@@ -1,0 +1,32 @@
+Arrest of a stone Buddha para PS Vita: haz tu VPK personal
+==========================================================
+Hace falta tu propia copia de Steam (App 1151120, build 5830773). Aquí no viene nada del juego.
+Lo que sale es para ti: lleva tu copia del juego. No lo subas ni lo compartas.
+
+1. (Opcional) Pon tus imágenes en la carpeta "imagenes". Dentro hay un LEEME con los nombres.
+2. Doble clic en PREPARAR.bat. Busca el juego en Steam; si no lo encuentra, arrastra encima
+   "arrest of a stone buddha.exe".
+3. En la carpeta "salida" quedan el VPK personal y la carpeta ux0\data\abuddha.
+4. Instala el VPK con VitaShell y copia "arrest of a stone buddha.exe" a ux0:data/abuddha/.
+5. La primera vez tarda unos 3 minutos en prepararse. No cierres el juego.
+
+En la Vita: HENkaku o Ensō, ur0:data/libshacccg.suprx y unos 450 MB libres.
+El VPK personal es el público con tus imágenes: funciona igual y va a la misma velocidad.
+Es un guion de texto (preparar.ps1): puedes leerlo antes de usarlo. No se conecta a internet.
+
+----------------------------------------------------------------------------------------------
+Arrest of a stone Buddha for PS Vita: make your personal VPK
+----------------------------------------------------------------------------------------------
+You need your own Steam copy (App 1151120, build 5830773). Nothing from the game is included.
+The output is for you only: it contains your copy of the game. Do not upload or share it.
+
+1. (Optional) Put your images in "imagenes". The LEEME inside lists the names.
+2. Double-click PREPARAR.bat. It looks for the game in Steam; if it cannot find it, drop
+   "arrest of a stone buddha.exe" onto it.
+3. "salida" will contain your personal VPK and the ux0\data\abuddha folder.
+4. Install the VPK with VitaShell and copy "arrest of a stone buddha.exe" to ux0:data/abuddha/.
+5. The first launch takes about 3 minutes. Do not close the game.
+
+On the Vita: HENkaku or Ensō, ur0:data/libshacccg.suprx and about 450 MB free.
+The personal VPK is the public one with your images: same features, same speed.
+It is a text script (preparar.ps1): read it before using it. It never goes online.

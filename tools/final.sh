@@ -1,0 +1,1 @@
+cd /d/Proyectos/ABuddhaVita; export VITASDK=C:/vitasdk PATH=/c/msys64/ucrt64/bin:/c/vitasdk/bin:$PATH; ninja -C build/final -j2 2>&1 | grep -E "error|undefined|rror:|FAILED" | cut -c1-300; ls -la build/final/*.vpk; date
