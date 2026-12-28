@@ -10,29 +10,31 @@
 
 Port no oficial de **Arrest of a stone Buddha** para PS Vita. Es un motor propio en C++ con vitaGL, no un emulador, que ejecuta los datos originales de **tu copia legal de Steam**. Aquí no hay nada del juego.
 
-**Versión 0.1.0** · Title ID `ABUD00001` · Estado: la historia llega a los créditos en la consola, pero **todavía no la ha jugado entera una persona**.
+**Versión 0.1.1** · Title ID `ABUD00001` · Estado: la historia llega a los créditos en la consola, pero **todavía no la ha jugado entera una persona**.
 
 ![LiveArea del port en la consola](docs/livearea.jpg)
 
 ### Qué se ha visto
 | | Dónde |
 |---|---|
-| Historia hasta los créditos y el tercer trabajo del modo WORK (la escena más cargada), a 60 imágenes por segundo y a la velocidad original | ✅ PS Vita (PCH-2000, 3.65), con el reloj normal (333/222 MHz). Con jugador automático y ayuda de vida y balas; la historia, en varias tandas |
+| Historia hasta los créditos, los ocho trabajos del modo WORK, segundo final, bar, cine, museo, tienda, farmacia, parque, casa y amante, a 60 imágenes por segundo y a la velocidad original | ✅ PS Vita (PCH-2000, 3.65), con el reloj normal (333/222 MHz). Con jugador automático y ayuda de vida y balas; la historia, en varias tandas |
 | Preparación de los datos, idioma, menús, opciones del port, continuar partida | ✅ PS Vita |
-| Segundo final, bar, cine, museo, tienda, farmacia, parque, japonés y chino | 🖥️ Solo PC y Vita3K |
-| Los otros siete trabajos WORK, los 6 logros | 🖥️ Solo PC, casi todo |
+| Japonés y chino | ✅ PS Vita, en el menú y dos lugares; el resto, en Vita3K |
+| Logros | ✅ 2 de los 6 en PS Vita; los otros cuatro, solo en PC |
+| WORK en difícil y máxima | 🖥️ Solo PC |
+| Imágenes que se saltan: unas 30 en el giro del edificio al subir al tejado (3 segundos) y una cada 3 segundos en el parque. La velocidad no cambia | ⚠️ PS Vita |
 | Una partida normal, sin ayudas, y escuchar el sonido | ⬜ Pendiente |
 
 Medidas y pendientes: [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ### Instalación
 1. En la Vita hacen falta HENkaku o Ensō, VitaShell, `ur0:data/libshacccg.suprx` y unos 450 MB libres. No hace falta subir los relojes.
-2. Descarga `ABuddhaVita-0.1.0.vpk` de [Releases](https://github.com/Botarguirix/ABuddhaVita/releases) e instálalo con VitaShell.
+2. Descarga `ABuddhaVita-0.1.1.vpk` de [Releases](https://github.com/Botarguirix/ABuddhaVita/releases) e instálalo con VitaShell.
 3. Copia `arrest of a stone buddha.exe` de tu carpeta de Steam, tal cual, a `ux0:data/abuddha/`.
 4. Ábrelo. La primera vez tarda unos 3 minutos en prepararse; no lo cierres. Después, unos 10 segundos.
 
 ### Tu VPK personal
-`ABuddhaVita-0.1.0-VPK-personal.zip`, también en Releases, es para Windows y no instala nada. Descomprímelo y haz doble clic en `PREPARAR.bat`:
+`ABuddhaVita-0.1.1-VPK-personal.zip`, también en Releases, es para Windows y no instala nada. Descomprímelo y haz doble clic en `PREPARAR.bat`:
 - busca tu copia de Steam y comprueba que es la versión correcta;
 - hace el VPK con **tus imágenes** de icono, arranque y LiveArea, si las pones en `imagenes`;
 - deja lista la carpeta que hay que copiar a la consola.
@@ -100,18 +102,18 @@ Código con licencia [MIT](LICENSE). Más: [datos](docs/DATA.md) · [pruebas](do
 
 Unofficial PS Vita port of **Arrest of a stone Buddha**: a custom C++ engine on vitaGL (not an emulator) that runs the original data from **your own legal Steam copy**. Nothing from the game is included.
 
-**Version 0.1.0** · Title ID `ABUD00001` · Status: the story reaches the credits on the console, but **no person has played it from start to finish yet**.
+**Version 0.1.1** · Title ID `ABUD00001` · Status: the story reaches the credits on the console, but **no person has played it from start to finish yet**.
 
-**Seen on a real Vita** (PCH-2000, 3.65, stock 333/222 MHz clocks): the whole story and the heaviest WORK job at 60 frames per second and original game speed, played by an automated pilot with health and ammo help, in several runs. **Seen only on PC or Vita3K:** second ending, optional places, Japanese and Chinese, the other seven WORK jobs, achievements. **Pending:** a normal playthrough and a person listening to the sound.
+**Seen on a real Vita** (PCH-2000, 3.65, stock 333/222 MHz clocks): the whole story, all eight WORK jobs, the second ending and the optional places at 60 frames per second and original game speed, played by an automated pilot with health and ammo help; Japanese and Chinese in the menu and two places. A few frames are skipped in the 3-second building rotation when climbing to the roof (about 30) and in the park (one every 3 seconds). **Seen only on PC:** the two harder WORK difficulties and four of the six achievements. **Pending:** a normal playthrough and a person listening to the sound.
 
 ### Install
 1. You need HENkaku or Ensō, VitaShell, `ur0:data/libshacccg.suprx` and about 450 MB free. No overclock needed.
-2. Install `ABuddhaVita-0.1.0.vpk` from [Releases](https://github.com/Botarguirix/ABuddhaVita/releases) with VitaShell.
+2. Install `ABuddhaVita-0.1.1.vpk` from [Releases](https://github.com/Botarguirix/ABuddhaVita/releases) with VitaShell.
 3. Copy `arrest of a stone buddha.exe` from your Steam folder, as is, to `ux0:data/abuddha/`.
 4. Launch it. The first time takes about 3 minutes; do not close it. Later launches take about 10 seconds.
 
 ### Your personal VPK
-`ABuddhaVita-0.1.0-VPK-personal.zip` (Windows, nothing to install): unzip it and double-click `PREPARAR.bat`. It checks your Steam copy, builds a VPK with **your own images** if you put them in `imagenes`, and prepares the folder to copy to the console. Same engine and same speed as the public VPK. Do not share the output.
+`ABuddhaVita-0.1.1-VPK-personal.zip` (Windows, nothing to install): unzip it and double-click `PREPARAR.bat`. It checks your Steam copy, builds a VPK with **your own images** if you put them in `imagenes`, and prepares the folder to copy to the console. Same engine and same speed as the public VPK. Do not share the output.
 
 ### Controls
 D-pad or left stick: move · R (hold): aim · □: shoot, accept · △: disarm (with up, break an arm) · START: pause · SELECT + START: port options.

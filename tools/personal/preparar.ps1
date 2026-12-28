@@ -65,7 +65,7 @@ Write-Host (T '2/3 Haciendo el VPK...' '2/3 Building the VPK...')
 $base = Get-ChildItem -LiteralPath $aqui -Filter 'ABuddhaVita-*.vpk' | Sort-Object Name | Select-Object -Last 1
 if (-not $base) { Fin (T 'Falta el VPK publico (ABuddhaVita-*.vpk) junto a este programa.' 'The public VPK (ABuddhaVita-*.vpk) is missing next to this program.') }
 $sal = Join-Path $aqui 'salida'; $dat = Join-Path $sal 'ux0\data\abuddha'; New-Item -ItemType Directory -Force $dat | Out-Null
-$IMG = @(@('icono', 'sce_sys/icon0.png', 128, 128), @('arranque', 'sce_sys/pic0.png', 960, 544), @('fondo', 'sce_sys/livearea/contents/bg.png', 840, 500), @('boton', 'sce_sys/livearea/contents/startup.png', 280, 158))
+$IMG = @(@('icono', 'sce_sys/icon0.png', 128, 128), @('arranque', 'sce_sys/pic0.png', 960, 544), @('carga', 'sce_sys/carga.png', 960, 544), @('fondo', 'sce_sys/livearea/contents/bg.png', 840, 500), @('boton', 'sce_sys/livearea/contents/startup.png', 280, 158))
 $mias = @{}; $lista = @()
 foreach ($i in $IMG) { foreach ($x in 'png', 'jpg', 'jpeg', 'bmp') { $f = Join-Path $aqui "imagenes\$($i[0]).$x"; if (Test-Path -LiteralPath $f) { try { $mias[$i[1]] = [Png8]::Hace($f, $i[2], $i[3]) } catch { Fin (T "No puedo leer la imagen $f" "Cannot read the image $f") }; $lista += "$($i[0]).$x"; break } } }
 Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem

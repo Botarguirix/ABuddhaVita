@@ -46,6 +46,9 @@ tools/local.env
 /CLAUDE.md
 /docs/CHECKPOINT.md
 /tools/va.sh
+/tools/vprueba.sh
+/tools/vwork.sh
+/tools/vlugares.sh
 /tools/vita_rapido.*
 /tools/vigila.sh
 /tools/vita_input/

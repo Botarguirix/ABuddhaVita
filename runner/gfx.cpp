@@ -109,7 +109,7 @@ static GLuint hazDxt(int w,int h,std::vector<uint8_t>& d){
     std::vector<uint8_t> p((size_t)w*h*4); uint8_t q[16][4]; for(int y=0;y<h;y+=4) for(int x=0;x<w;x+=4){ dxt::abreBloque(&d[((size_t)y/4*(w/4)+x/4)*16],q); for(int j=0;j<4;j++) memcpy(&p[((size_t)(y+j)*w+x)*4],q[j*4],16); } return hazTex(w,h,p.data());
 #endif
 }
-// Imagen de inicio (sce_sys/pic0.png, opcional): se ve desde que abre la aplicacion hasta que el juego dibuja
+// Imagen de carga (sce_sys/carga.png; si no esta, pic0.png): se ve desde que abre la aplicacion hasta que el juego dibuja
 static int portada=0;
 // Copia lo que hay en la pantalla antes de presentarlo (fondo del menu MODS). OpenGL la guarda de abajo arriba: se dibuja con la v al reves.
 int copiaPantalla(){ static int t=0; aplana(); vaciar(); if(!t){ std::vector<uint8_t> z(960*544*4,0); t=nueva(960,544,z.data()); } glActiveTexture(GL_TEXTURE0); glBindTexture(GL_TEXTURE_2D,din[t].id); glCopyTexSubImage2D(GL_TEXTURE_2D,0,0,0,0,0,960,544); return t; }
@@ -128,7 +128,7 @@ void barra(float k,const std::string& paso){ plat::Mando m; plat::cuadro(m); pla
 // Pantalla de error: se queda hasta que se pulsa START
 void error(const std::string& titulo,const std::string& t,const std::string& pie){ plat::Mando m; std::vector<std::string> l; std::string x,p; auto echa=[&]{ if(codigos(x+" "+p).size()>62){ l.push_back(x); x=p; } else x+=(x.empty()?"":" ")+p; p.clear(); }; for(char c:t){ if(c==' ') echa(); else if(c=='\n'){ echa(); l.push_back(x); x.clear(); } else p+=c; } echa(); l.push_back(x);
     double t0=plat::segundos(); static const char* tope=getenv("RM_ERROR"); while(plat::cuadro(m)){ if(m.pulsado&plat::START) break; fondo(); liso(0,170,960,374,0x14161c,235); rotulo(60,186,titulo,0xf07860,1.4f); float y=244; for(auto& s:l){ rotulo(60,y,s,0xffffff,1); y+=34; } rotulo(60,500,pie,0xe2c482,1); vaciar(); if(tope&&plat::segundos()-t0>.5){ plat::captura(tope); break; } plat::presentar(); } }
-void inicio(){ FILE* f=fopen(plat::recurso("sce_sys/pic0.png").c_str(),"rb"); if(!f) return; std::vector<uint8_t> d; fseek(f,0,SEEK_END); d.resize((size_t)ftell(f)); rewind(f); bool ok=fread(d.data(),1,d.size(),f)==d.size(); fclose(f);
+void inicio(){ FILE* f=fopen(plat::recurso("sce_sys/carga.png").c_str(),"rb"); if(!f) f=fopen(plat::recurso("sce_sys/pic0.png").c_str(),"rb"); if(!f) return; std::vector<uint8_t> d; fseek(f,0,SEEK_END); d.resize((size_t)ftell(f)); rewind(f); bool ok=fread(d.data(),1,d.size(),f)==d.size(); fclose(f);
     std::vector<uint8_t> p; int w,h; if(ok&&png::abre(d.data(),d.size(),p,w,h)) portada=nueva(w,h,p.data()); if(portada) for(int i=0;i<3;i++) barra(-1,""); }
 static Tex* resuelve(int t);
 // Un punto blanco y opaco de cada pagina: los rectangulos lisos (la sangre son cientos) se pintan con el y no cortan el lote entre cuerpo y cuerpo

@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
 project(ABuddhaVita C CXX)
 set(CMAKE_CXX_STANDARD 17)
-set(VITA_VERSION "00.10")   # 0.1.0
+set(VITA_VERSION "00.11")   # 0.1.1
 if(NOT CMAKE_BUILD_TYPE)
   set(CMAKE_BUILD_TYPE Release)
 endif()
@@ -56,7 +56,7 @@ if(VITA)
   endif()
   if(EXISTS ${ARTE}/icon0.png)
     set(SCE)
-    foreach(f icon0.png pic0.png livearea/contents/bg.png livearea/contents/startup.png livearea/contents/template.xml)
+    foreach(f icon0.png pic0.png carga.png livearea/contents/bg.png livearea/contents/startup.png livearea/contents/template.xml)
       list(APPEND SCE FILE ${ARTE}/${f} sce_sys/${f})
     endforeach()
     vpk(musgo ${TITLEID} "Arrest of a stone Buddha" ${SCE})

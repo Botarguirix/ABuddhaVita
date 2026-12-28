@@ -3,7 +3,7 @@ Solo mete una lista cerrada de archivos y se niega si ve en el VPK algo que no e
 import hashlib, os, re, sys, zipfile
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = os.path.join(R, 'dist'); P = os.path.join(R, 'tools', 'personal')
 v = re.search(r'VITA_VERSION "(\d\d)\.(\d)(\d)"', open(os.path.join(R, 'CMakeLists.txt'), encoding='utf8').read()); V = f'{int(v[1])}.{v[2]}.{v[3]}'
-BIEN = {'eboot.bin', 'sce_sys/param.sfo', 'sce_sys/icon0.png', 'sce_sys/pic0.png'} | {'sce_sys/livearea/contents/' + x for x in ('bg.png', 'startup.png', 'template.xml')}
+BIEN = {'eboot.bin', 'sce_sys/param.sfo', 'sce_sys/icon0.png', 'sce_sys/pic0.png', 'sce_sys/carga.png'} | {'sce_sys/livearea/contents/' + x for x in ('bg.png', 'startup.png', 'template.xml')}
 origen = os.path.join(R, 'build', 'final', 'musgo.vpk'); z = zipfile.ZipFile(origen); hay = set(z.namelist())
 if hay != BIEN: sys.exit(f'El VPK no lleva lo esperado: {sorted(hay ^ BIEN)}')
 e = z.read('eboot.bin')
