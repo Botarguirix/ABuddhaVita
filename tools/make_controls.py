@@ -9,7 +9,7 @@ import os
 from PIL import Image, ImageDraw, ImageFont
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs', 'controls.png')
-TITLE, VERSION = 'Arrest of a stone Buddha PSVITA', '0.1.2'
+TITLE, VERSION = 'Arrest of a stone Buddha PSVITA', '1.0.0'
 SCREEN = ('Arrest of a stone Buddha', '1 jugador / player', 'CONTROLES POR DEFECTO / DEFAULT CONTROLS')
 W, H = 1800, 1120
 BG, INK, SUB, LINE = (238, 242, 247), (24, 38, 58), (60, 72, 90), (70, 130, 170)

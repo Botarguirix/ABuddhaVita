@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
 project(ABuddhaVita C CXX)
 set(CMAKE_CXX_STANDARD 17)
-set(VITA_VERSION "00.12")   # 0.1.2
+set(VITA_VERSION "01.00")   # 1.0.0
 if(NOT CMAKE_BUILD_TYPE)
   set(CMAKE_BUILD_TYPE Release)
 endif()

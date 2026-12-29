@@ -6,7 +6,7 @@ Orden pedido por el usuario: **completo en Vita3K primero, consola después.**
 ## Qué falta
 | Lo puede hacer la IA | Solo el usuario | Abierto |
 |---|---|---|
-| Fuentes en el menú | Jugar una partida y escuchar el sonido | Diálogos traducidos desde el primer arranque (el original no lo hace): se queda como en el original mientras el usuario no diga otra cosa |
+| Fuentes en el menú | Jugar una partida y escuchar el sonido | — |
 
 ## Hitos
 | # | Hito | Estado |
@@ -24,6 +24,7 @@ Orden pedido por el usuario: **completo en Vita3K primero, consola después.**
 | H10 | Vita: los ocho trabajos WORK, los dos finales, los lugares opcionales, japonés y chino | ✅ con jugador automático y ayudas; 4 de los 6 logros y las dificultades altas de WORK, solo en PC |
 | H11 | Publicación 0.1.1: letras japonesas y chinas sin tirones, LiveArea nueva e imagen de carga | ✅ |
 | H12 | Publicación 0.1.2: sin imágenes perdidas al subir al tejado ni en el parque | ✅ |
+| H13 | Publicación 1.0.0: los textos de la historia siguen al idioma elegido | ✅ |
 
 ## Piezas del motor
 | Pieza | Estado |
@@ -57,6 +58,6 @@ Orden pedido por el usuario: **completo en Vita3K primero, consola después.**
 
 ## Cambios respecto al original
 - Imagen a 60 con posiciones intermedias (se apaga en SELECT + START: «30 original»). La lógica y la imagen final de cada paso coinciden con la versión sin este añadido.
-- Sin cambiar, pero raro: al elegir idioma por primera vez, los diálogos siguen en inglés hasta reiniciar o salir de Opciones. Es así en el original.
+- **Cambiado a petición del usuario (28-12-2026, en la 1.0.0):** los textos de la historia siguen al idioma elegido en el momento (`runner/main.cpp`, `idiomaAlDia`). En el original seguían en el anterior hasta reiniciar o salir de Opciones por «salir». ✅ Vita: pantalla del primer arranque y ayudas en español; 0 imágenes perdidas de 6.000, VRAM 79 MiB, montón 31 MiB, sonido máx. 0,20 ms, núcleos 34/12/2/24 %, 333/222.
 - Los lugares 24, 49 y 50 no tienen datos en el original: solo cielo.
 - Los avisos nombran los botones de la Vita en vez de los de Xbox.
