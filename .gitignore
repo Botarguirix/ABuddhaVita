@@ -47,6 +47,7 @@ tools/local.env
 /docs/CHECKPOINT.md
 /tools/va.sh
 /tools/vprueba.sh
+/tools/vmide.sh
 /tools/vwork.sh
 /tools/vlugares.sh
 /tools/vita_rapido.*

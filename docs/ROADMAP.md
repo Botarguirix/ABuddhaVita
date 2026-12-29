@@ -6,7 +6,7 @@ Orden pedido por el usuario: **completo en Vita3K primero, consola después.**
 ## Qué falta
 | Lo puede hacer la IA | Solo el usuario | Abierto |
 |---|---|---|
-| Fuentes en el menú; que no se salten imágenes en el giro del tejado (386 tiras a 60 pasos/s: 12 ms de media, 31 de unas 180) ni en el parque (1 cada 3 s) | Jugar una partida y escuchar el sonido | Diálogos traducidos desde el primer arranque (el original no lo hace): se queda como en el original mientras el usuario no diga otra cosa |
+| Fuentes en el menú | Jugar una partida y escuchar el sonido | Diálogos traducidos desde el primer arranque (el original no lo hace): se queda como en el original mientras el usuario no diga otra cosa |
 
 ## Hitos
 | # | Hito | Estado |
@@ -23,6 +23,7 @@ Orden pedido por el usuario: **completo en Vita3K primero, consola después.**
 | H9 | Publicación 0.1.0: VPK solo con el motor y herramienta del VPK personal | ✅ |
 | H10 | Vita: los ocho trabajos WORK, los dos finales, los lugares opcionales, japonés y chino | ✅ con jugador automático y ayudas; 4 de los 6 logros y las dificultades altas de WORK, solo en PC |
 | H11 | Publicación 0.1.1: letras japonesas y chinas sin tirones, LiveArea nueva e imagen de carga | ✅ |
+| H12 | Publicación 0.1.2: sin imágenes perdidas al subir al tejado ni en el parque | ✅ |
 
 ## Piezas del motor
 | Pieza | Estado |
@@ -52,6 +53,7 @@ Orden pedido por el usuario: **completo en Vita3K primero, consola después.**
 | 28-12-2026 (c) | `musgo_pruebas.vpk` `49e6245c…`, `290e0404…` y la siguiente (motor de 1.857.864 bytes) | en uso: montón 12 MiB + vitaGL 36 MiB; reservado casi todo a propósito (quedan libres 7 MiB) | 77 MiB | media 0,3-0,77 ms por bloque de 21 ms; pico 2,7 | media 21/13/2/20 %, máximo 46/16/2/34 % | 30,02 pasos/s; 0 perdidas de 49.200 en los 14 min finales | **333/222, GPU 111** | ✅ PS Vita PCH-2000: historia hasta los créditos en tres tandas con versiones sucesivas |
 | 28-12-2026 (d) | `musgo.vpk` `c9f8b090…` y `musgo_pruebas.vpk` `f1eb4425…` (mismo motor que la 0.1.0, con otro número de versión) | en uso: montón 11 MiB + vitaGL 36 MiB | 77 MiB | media 0,58 ms por bloque de 21 ms; pico 1,8 | media 33/13/2/21 %, máximo 57/15/2/35 % | 30,02 pasos/s; 0 perdidas de 15.600, con 275 cosas en pantalla | 333/222, GPU 111 | ✅ PS Vita. Medido con `d96613d1…`: mismo motor, solo cambió después la LiveArea |
 | 28-12-2026 (e) | 0.1.1 | en uso: montón 11 MiB (20 en japonés y chino) + vitaGL 36 MiB | 77-78 MiB | media 0,27-0,67 ms por bloque de 21 ms; pico 2,3 | media 27/13/2/23 %, máx. 66/17/2/36 | 30,0 pasos/s; 0 perdidas salvo tejado y parque | 333/222 | ✅ Vita |
+| 28-12-2026 (f), mismo motor que la 0.1.2 | `musgo.vpk` `d46cc9e3…` y `musgo_pruebas.vpk` `f907bec6…` | en uso: montón 11 MiB + vitaGL 36 MiB | 77 MiB | media 0,27-0,65 ms por bloque de 21 ms; pico 1,95 | media 27/14/2/25 %, máx. 67/15/2/31 | 30,0 pasos/s; **0 perdidas**: tejado (antes 35), parque 0 de 1.200 (antes 5) y 8.º trabajo WORK 0 de 19.200. El 5.º trabajo entero, 0 de 13.200, con la compilación anterior (solo cambia un margen de dibujo) | 333/222 | ✅ Vita |
 
 ## Cambios respecto al original
 - Imagen a 60 con posiciones intermedias (se apaga en SELECT + START: «30 original»). La lógica y la imagen final de cada paso coinciden con la versión sin este añadido.

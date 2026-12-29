@@ -12,7 +12,7 @@ struct Val{ Tipo t=T_IND; union{ double d; int64_t i; Base* b; };
     Val(Tipo k,Base* p):t(k),i(0){ b=p; p->rc++; } /* i(0): en la Vita el puntero ocupa 4 de los 8 bytes y comparar() mira los 8 */ static Val ent(int64_t x){ Val v; v.t=T_INT; v.i=x; return v; } static Val fun(int x){ Val v; v.t=T_FUN; v.i=x; return v; }
     Val(const Val& o):t(o.t),i(o.i){ if(t>=T_STR) b->rc++; } Val(Val&& o) noexcept:t(o.t),i(o.i){ o.t=T_IND; o.i=0; }
     Val& operator=(Val o) noexcept{ std::swap(t,o.t); std::swap(i,o.i); return *this; } ~Val(){ if(t>=T_STR&&--b->rc==0) delete b; }
-    double num() const; bool si() const{ return t==T_OBJ||t==T_ARR||t==T_FUN?true:num()>0.5; } std::string str() const; const std::string& s() const{ static const std::string v; return t==T_STR?((Str*)b)->s:v; } Arr* arr() const{ return t==T_ARR?(Arr*)b:nullptr; } Obj* obj() const{ return t==T_OBJ?(Obj*)b:nullptr; } bool esNum() const{ return t>=T_REAL&&t<=T_BOOL; } };
+    double num() const{ return t==T_REAL?d:t==T_INT||t==T_BOOL?(double)i:numL(); } double numL() const; bool si() const{ return t==T_OBJ||t==T_ARR||t==T_FUN?true:num()>0.5; } std::string str() const; const std::string& s() const{ static const std::string v; return t==T_STR?((Str*)b)->s:v; } Arr* arr() const{ return t==T_ARR?(Arr*)b:nullptr; } Obj* obj() const{ return t==T_OBJ?(Obj*)b:nullptr; } bool esNum() const{ return t>=T_REAL&&t<=T_BOOL; } };
 struct Arr:Base{ std::vector<Val> v; int64_t dueno=0; /* quien puede escribirla sin copiarla */ Arr(); ~Arr(); };
 // Variables de un objeto: lista en orden de llegada, con indice cuando crece. "pista" recuerda la posicion en cada instruccion.
 struct Tabla{ typedef std::pair<int,Val> P; std::vector<P> e; std::vector<uint16_t> h;

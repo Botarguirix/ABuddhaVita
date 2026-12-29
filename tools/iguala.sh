@@ -1,0 +1,6 @@
+#!/bin/bash
+# iguala.sh EXE_A EXE_B: en PC y con las paginas en 8 bits como en la Vita, compara punto por punto tejado, parque y los 51 lugares (l9 paseo, l5 mision) y, con Q="w0 w3", los trabajos WORK
+cd /d/Proyectos/ABuddhaVita; export RM_DXT=1 RM_HUELLA=100; D=""; for k in 1 2 3 4; do D="$D,$((520+k*12))=DER:3"; done; G="200=CUAD:4,360=ABA:4,390=ABA:4,420=CUAD:4$D,640=ABA:4,700=ABA:4,730=CUAD:4"
+u(){ e=$1; q=$2; o=$3; shift 3; p=D:/Proyectos/ABuddhaVita/work/pruebas/ig_p_$e$q; rm -rf $p; mkdir -p $p; cp $o/* $p/; EXE=$e RM_PARTIDAS=$p sh tools/tira.sh ig_$e$q "$@" >/dev/null 2>&1; }
+t(){ case $2 in tej) u $1 tej work/pruebas/h2/partida 1840 8 "$G" --piloto 2,750;; par) u $1 par work/pruebas/part_paz 700 20 "" --piloto 3 --limite 9000 --ruta "L11,12,300;X200-;X500+;X300-;W900;E";; l9) u $1 l9 work/pruebas/part_paz 6200 50 "200=CUAD:4" --lugares 1000,100,9;; l5) u $1 l5 work/pruebas/part_paz 6200 50 "200=CUAD:4" --lugares 1000,100,5;; w?) D=""; for k in $(seq 1 ${2#w}); do D="$D,$((520+k*12))=DER:3"; done; u $1 $2 work/pruebas/h2/partida 6000 75 "200=CUAD:4,360=ABA:4,390=ABA:4,420=CUAD:4$D,640=ABA:4,700=ABA:4,730=CUAD:4" --piloto 2,750;; esac; }
+for q in ${Q:-tej par l9 l5}; do t $1 $q & t $2 $q & wait; python tools/compara.py ig_$1$q ig_$2$q; done

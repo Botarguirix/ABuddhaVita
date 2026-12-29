@@ -6,6 +6,6 @@
 - **Misma lógica:** `RM_HUELLA=100` fija el azar y escribe una huella del estado cada 100 pasos; dos versiones deben dar lo mismo.
 - **Misma imagen:** `python tools/compara.py A B` compara las capturas de dos pruebas.
 - **En la Vita:** el paquete de pruebas (`musgo_pruebas.vpk`, ABUD00002) lee opciones de `ux0:data/abuddha/prueba.txt`, una por línea. El público las ignora. `python tools/cuenta.py registro.txt` resume imágenes perdidas, núcleos, sonido y memoria.
-- **Comparar dibujo:** `--escala 2|3`, `--celdas 0|1`, `--capas 0|1|2`, `--repite 0|1`.
+- **Comparar dibujo:** `--escala 2|3`, `--celdas 0|1`, `--capas 0|1|2|3`, `--repite 0|1`.
 
 Los guiones `.sh` llevan rutas del equipo donde se hicieron: hay que cambiarlas.
